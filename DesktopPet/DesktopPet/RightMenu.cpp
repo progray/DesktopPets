@@ -18,12 +18,12 @@ RightMenu::RightMenu(Wnd * wnd, Character* character) :
     m_hPetMenu = CreatePopupMenu();
     BuildPetMenu();
     
-    AppendMenuW(m_hMainMenu, MF_POPUP | MF_STRING, (UINT_PTR)m_hPetMenu, L"选择宠物");
+    AppendMenuW(m_hMainMenu, MF_POPUP | MF_STRING, (UINT_PTR)m_hPetMenu, L"Select Pet");
     AppendMenuW(m_hMainMenu, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(m_hMainMenu, MF_STRING, ID_SETTING, L"设置");
-    AppendMenuW(m_hMainMenu, MF_STRING, ID_ABOUT, L"关于");
+    AppendMenuW(m_hMainMenu, MF_STRING, ID_SETTING, L"Settings");
+    AppendMenuW(m_hMainMenu, MF_STRING, ID_ABOUT, L"About");
     AppendMenuW(m_hMainMenu, MF_SEPARATOR, 0, NULL);
-    AppendMenuW(m_hMainMenu, MF_STRING, ID_QUIT, L"退出");
+    AppendMenuW(m_hMainMenu, MF_STRING, ID_QUIT, L"Quit");
 
 	wnd->RegisterWndProc(WM_CONTEXTMENU, [&](auto hwnd, auto wparam, auto lparam) {
 		TrackPopupMenu(m_hMainMenu,
@@ -72,7 +72,7 @@ RightMenu::RightMenu(Wnd * wnd, Character* character) :
 			});
 			break;
 		case ID_SETTING:
-			Logger::Log(L"设置",hwnd);
+			Logger::Log(L"Settings",hwnd);
 			break;
 		case ID_QUIT:
 			SendMessage(hwnd,WM_CLOSE,NULL,NULL);

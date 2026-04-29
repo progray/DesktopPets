@@ -1,5 +1,7 @@
 #include "DesktopPet.h"
 
+using namespace Gdiplus;
+
 DesktopPet::DesktopPet(HINSTANCE hInstance) :
 	bCloseApp(false),
 	wnd(hInstance, 100, 100),
@@ -36,7 +38,7 @@ bool DesktopPet::Init()
     std::wstring petsDir = L"e:\\WorkSpace\\Projects\\Meetchances\\SoloCoder\\0426\\datas\\8748\\DesktopPets\\DesktopPet\\DesktopPet\\pets";
     if (!PetManager::Instance().Initialize(petsDir))
     {
-        Logger::Log(L"无法加载宠物素材，请检查目录是否存在");
+        Logger::Log(L"Failed to load pet resources", NULL);
         return false;
     }
 
@@ -44,7 +46,7 @@ bool DesktopPet::Init()
 	auto err = GetLastError();
 	if (err == ERROR_ALREADY_EXISTS)
 	{
-		Logger::Log(TEXT("已存在一个实例"));
+		Logger::Log(L"Another instance exists", NULL);
 		return false;
 	}
 	if (flag)

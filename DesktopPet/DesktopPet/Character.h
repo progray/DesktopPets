@@ -28,5 +28,5 @@ public:
 
 private:
     int m_elapsedMs;
-    Bitmap* m_pLastBitmap;
+    Gdiplus::Bitmap* m_pLastBitmap;
 };

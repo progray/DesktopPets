@@ -1,6 +1,9 @@
 #include "PetAnimation.h"
 #include <shlwapi.h>
+#include <algorithm>
 #pragma comment(lib, "shlwapi.lib")
+
+using namespace Gdiplus;
 
 PetFrame::PetFrame() : 
     m_pBitmap(nullptr), 

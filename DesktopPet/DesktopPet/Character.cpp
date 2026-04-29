@@ -1,5 +1,7 @@
 #include "Character.h"
 
+using namespace Gdiplus;
+
 PetPlayer::PetPlayer(Wnd* wnd) : 
     Character(wnd), 
     m_elapsedMs(33),

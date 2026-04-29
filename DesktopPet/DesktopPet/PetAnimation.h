@@ -9,14 +9,14 @@ public:
     PetFrame();
     ~PetFrame();
     bool Load(const std::wstring& filePath);
-    Bitmap* GetBitmap() const { return m_pBitmap; }
+    Gdiplus::Bitmap* GetBitmap() const { return m_pBitmap; }
     int GetWidth() const { return m_width; }
     int GetHeight() const { return m_height; }
     int GetDelay() const { return m_delay; }
     void SetDelay(int delay) { m_delay = delay; }
 
 private:
-    Bitmap* m_pBitmap;
+    Gdiplus::Bitmap* m_pBitmap;
     int m_width;
     int m_height;
     int m_delay;
@@ -34,7 +34,7 @@ public:
     void Update(int elapsedMs);
     void Reset();
 
-    Bitmap* GetCurrentBitmap() const;
+    Gdiplus::Bitmap* GetCurrentBitmap() const;
     int GetCurrentWidth() const;
     int GetCurrentHeight() const;
     int GetFrameCount() const { return (int)m_frames.size(); }

@@ -1,6 +1,8 @@
 #include "Wnd.h"
 #include "Resource.h"
 
+using namespace Gdiplus;
+
 std::map<UINT, std::function<bool(HWND, WPARAM, LPARAM)>> Wnd::WndProcs;
 
 Wnd::Wnd(HINSTANCE hInstance, int width, int height) : 

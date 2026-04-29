@@ -17,7 +17,7 @@ public:
 	void peekMessage();
     
     void UpdateWindowSize(int width, int height);
-    void DrawLayeredBitmap(Bitmap* pBitmap);
+    void DrawLayeredBitmap(Gdiplus::Bitmap* pBitmap);
 
 private:
 	HINSTANCE m_hInstance;
