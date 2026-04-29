@@ -1,9 +1,8 @@
 #pragma once
-#include <Windows.h>
+#include "header.h"
 #include <functional>
 #include <map>
 
-/*´°¿Ú*/
 class Wnd
 {
 public:
@@ -16,6 +15,10 @@ public:
 	static LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam);
 	void RegisterWndProc(UINT message,const std::function<bool(HWND, WPARAM, LPARAM)> & wndProc);
 	void peekMessage();
+    
+    void UpdateWindowSize(int width, int height);
+    void DrawLayeredBitmap(Bitmap* pBitmap);
+
 private:
 	HINSTANCE m_hInstance;
 	TCHAR m_szTitle[20];
@@ -24,5 +27,9 @@ private:
 
 	int m_height;
 	int m_width;
+    
+    HDC m_hdcMem;
+    HBITMAP m_hBitmap;
+    HBITMAP m_hOldBitmap;
 };
 

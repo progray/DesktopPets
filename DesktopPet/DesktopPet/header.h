@@ -10,11 +10,19 @@
 // Windows 头文件
 #include <windows.h>
 
+// GDI+ 支持
+#include <gdiplus.h>
+#pragma comment(lib, "gdiplus.lib")
+using namespace Gdiplus;
+
 // C 运行时头文件
 #include <stdlib.h>
 #include <malloc.h>
 #include <memory.h>
 #include <tchar.h>
+#include <vector>
+#include <string>
+#include <map>
 
 
 // 在此处引用程序需要的其他标头
